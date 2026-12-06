@@ -1,0 +1,1 @@
+"""Template CDK stacks."""
