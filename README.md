@@ -50,6 +50,11 @@ pipenv run cdk deploy OidcStack \
 administrator. It creates the GitHub OIDC provider and the deploy role that
 the workflow assumes. See [docs/github-oidc.md](docs/github-oidc.md).
 
+> **Security warning:** the included OIDC deploy role is granted
+> `AdministratorAccess` so the examples can deploy arbitrary resource types.
+> Use an isolated learning account with a budget alarm. Replace this policy
+> with least-privilege permissions before using the template in production.
+
 After that, set the repository secret `AWS_DEPLOY_ROLE_ARN` (value printed by
 the bootstrap stack) and every push to `main` deploys by itself.
 
